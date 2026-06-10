@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyFlow | Premium Flight Booking</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Main Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="logo-btn">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>Sky<span class="logo-accent">Flow</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="header-nav-menu" style="display: none;">
+                <button class="nav-item active" id="nav-book">Book Flight</button>
+                <button class="nav-item" id="nav-bookings">
+                    My Bookings
+                    <span class="bookings-badge" id="bookings-count" style="display: none;">0</span>
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Theme Toggle Button -->
+                <button class="btn-theme-toggle" id="btn-theme-toggle" title="Toggle Light/Dark Theme">
+                    <!-- Moon Icon (Shown in light mode to switch to dark) -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon moon-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <!-- Sun Icon (Shown in dark mode to switch to light) -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="theme-icon sun-icon"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+
+                <!-- Sign In Button -->
+                <button class="btn-secondary" id="btn-signin-trigger" style="display: none;">Sign In</button>
+
+                <!-- Profile Info -->
+                <div class="user-profile" id="header-user-profile" style="display: none;">
+                    <div class="profile-avatar" id="header-avatar">--</div>
+                    <div class="profile-info">
+                        <span class="profile-name" id="header-profile-name"></span>
+                        <button class="btn-logout" id="btn-logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Indicator (Hidden on Home, shown during booking) -->
+    <div class="progress-bar-container" id="progress-container" style="display: none;">
+        <div class="progress-steps">
+            <div class="step active" data-step="1">
+                <span class="step-num">1</span>
+                <span class="step-label">Select Flight</span>
+            </div>
+            <div class="step-line" id="line-1"></div>
+            <div class="step" data-step="2">
+                <span class="step-num">2</span>
+                <span class="step-label">Seats & Details</span>
+            </div>
+            <div class="step-line" id="line-2"></div>
+            <div class="step" data-step="3">
+                <span class="step-num">3</span>
+                <span class="step-label">Boarding Pass</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- SECTION 0: LOGIN VIEW (WALL) -->
+        <section id="view-login" class="app-view active">
+            <div class="login-wrapper">
+                <div class="login-card card-glass">
+                    <div class="login-header">
+                        <div class="login-logo">
+                            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            <span>Sky<span class="logo-accent">Flow</span></span>
+                        </div>
+                        <h2>Welcome to SkyFlow</h2>
+                        <p>Sign in to discover and book premium flights globally.</p>
+                    </div>
+
+                    <form id="login-form" class="login-form">
+                        <div class="form-group">
+                            <label for="login-name">Your Full Name</label>
+                            <div class="input-with-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <input type="text" id="login-name" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <div class="input-with-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <input type="email" id="login-email" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-login">
+                            <span>Get Started</span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECTION 1: SEARCH & BOOKING VIEW (Landing) -->
+        <section id="view-search" class="app-view">
+            <div class="hero-section">
+                <h1 class="hero-title">Where would you like to go?</h1>
+                <p class="hero-subtitle">Discover premium flights at exceptional rates around the globe.</p>
+            </div>
+
+            <!-- Search Panel -->
+            <div class="search-panel card-glass">
+                <div class="search-tabs">
+                    <button class="search-tab active" data-trip="round-trip">Round Trip</button>
+                    <button class="search-tab" data-trip="one-way">One Way</button>
+                </div>
+
+                <form id="search-form" class="search-form">
+                    <div class="form-row inputs-row">
+                        <!-- Origin Airport -->
+                        <div class="form-group airport-group" id="origin-container">
+                            <label>From</label>
+                            <div class="input-with-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                <input type="text" id="airport-from" placeholder="Origin City or Airport" autocomplete="off" required>
+                            </div>
+                            <div class="airport-suggestions" id="from-suggestions"></div>
+                        </div>
+
+                        <!-- Swap Button -->
+                        <button type="button" class="btn-swap" id="btn-swap-airports" title="Swap locations">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                        </button>
+
+                        <!-- Destination Airport -->
+                        <div class="form-group airport-group" id="destination-container">
+                            <label>To</label>
+                            <div class="input-with-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 20 10.2c0 7.3-8 11.8-8 11.8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <input type="text" id="airport-to" placeholder="Destination City or Airport" autocomplete="off" required>
+                            </div>
+                            <div class="airport-suggestions" id="to-suggestions"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-row date-passenger-row">
+                        <!-- Departure Date -->
+                        <div class="form-group calendar-group">
+                            <label>Departure</label>
+                            <div class="input-with-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <input type="date" id="date-departure" required>
+                            </div>
+                        </div>
+
+                        <!-- Return Date -->
+                        <div class="form-group calendar-group" id="return-date-group">
+                            <label>Return</label>
+                            <div class="input-with-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                <input type="date" id="date-return">
+                            </div>
+                        </div>
+
+                        <!-- Passengers Selection -->
+                        <div class="form-group dropdown-group">
+                            <label>Travelers & Class</label>
+                            <div class="dropdown-trigger" id="passenger-trigger">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" class="field-icon"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                <span id="passenger-summary-text">1 Adult, Economy</span>
+                                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" class="arrow-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            </div>
+
+                            <!-- Custom Multi-Dropdown -->
+                            <div class="passenger-dropdown card-glass" id="passenger-dropdown">
+                                <div class="passenger-picker-section">
+                                    <div class="picker-item">
+                                        <div class="picker-info">
+                                            <span class="picker-title">Adults</span>
+                                            <span class="picker-desc">Age 12+</span>
+                                        </div>
+                                        <div class="picker-controls">
+                                            <button type="button" class="btn-picker-minus" data-type="adults">-</button>
+                                            <span class="picker-value" id="count-adults">1</span>
+                                            <button type="button" class="btn-picker-plus" data-type="adults">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="picker-item">
+                                        <div class="picker-info">
+                                            <span class="picker-title">Children</span>
+                                            <span class="picker-desc">Age 2-11</span>
+                                        </div>
+                                        <div class="picker-controls">
+                                            <button type="button" class="btn-picker-minus" data-type="children">-</button>
+                                            <span class="picker-value" id="count-children">0</span>
+                                            <button type="button" class="btn-picker-plus" data-type="children">+</button>
+                                        </div>
+                                    </div>
+                                    <div class="picker-item">
+                                        <div class="picker-info">
+                                            <span class="picker-title">Infants</span>
+                                            <span class="picker-desc">Under 2</span>
+                                        </div>
+                                        <div class="picker-controls">
+                                            <button type="button" class="btn-picker-minus" data-type="infants">-</button>
+                                            <span class="picker-value" id="count-infants">0</span>
+                                            <button type="button" class="btn-picker-plus" data-type="infants">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="dropdown-divider">
+                                <div class="class-picker-section">
+                                    <span class="section-title">Cabin Class</span>
+                                    <div class="cabin-classes">
+                                        <label class="cabin-option">
+                                            <input type="radio" name="cabin-class" value="Economy" checked>
+                                            <span>Economy</span>
+                                        </label>
+                                        <label class="cabin-option">
+                                            <input type="radio" name="cabin-class" value="Premium Economy">
+                                            <span>Premium Eco</span>
+                                        </label>
+                                        <label class="cabin-option">
+                                            <input type="radio" name="cabin-class" value="Business">
+                                            <span>Business</span>
+                                        </label>
+                                        <label class="cabin-option">
+                                            <input type="radio" name="cabin-class" value="First Class">
+                                            <span>First</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="dropdown-actions">
+                                    <button type="button" class="btn-secondary" id="btn-dropdown-close">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-search-flights">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <span>Search Flights</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Featured Cards -->
+            <div class="featured-destinations">
+                <h2 class="section-title">Trending Destinations</h2>
+                <div class="destinations-grid">
+                    <div class="dest-card" data-to="London, United Kingdom (LHR)">
+                        <div class="dest-img dest-london"></div>
+                        <div class="dest-info">
+                            <h3>London</h3>
+                            <p>United Kingdom</p>
+                            <span class="dest-price">From $450</span>
+                        </div>
+                    </div>
+                    <div class="dest-card" data-to="Paris, France (CDG)">
+                        <div class="dest-img dest-paris"></div>
+                        <div class="dest-info">
+                            <h3>Paris</h3>
+                            <p>France</p>
+                            <span class="dest-price">From $510</span>
+                        </div>
+                    </div>
+                    <div class="dest-card" data-to="Tokyo, Japan (NRT)">
+                        <div class="dest-img dest-tokyo"></div>
+                        <div class="dest-info">
+                            <h3>Tokyo</h3>
+                            <p>Japan</p>
+                            <span class="dest-price">From $890</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: RESULTS VIEW -->
+        <section id="view-results" class="app-view">
+            <div class="results-header">
+                <button class="btn-back" id="btn-results-back">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span>Back to Search</span>
+                </button>
+                <div class="search-summary-bar">
+                    <h2 class="summary-route" id="summary-route">JFK to LHR</h2>
+                    <span class="summary-details" id="summary-details">Round Trip • 1 Traveler • Economy</span>
+                </div>
+            </div>
+
+            <div class="results-layout">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar card-glass">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button class="btn-link" id="btn-clear-filters">Clear All</button>
+                    </div>
+
+                    <!-- Stops Filter -->
+                    <div class="filter-section">
+                        <h4>Stops</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="stop-nonstop" checked>
+                                <span>Non-stop</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="stop-1stop" checked>
+                                <span>1 Stop</span>
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" id="stop-2stop" checked>
+                                <span>2+ Stops</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Airlines Filter -->
+                    <div class="filter-section">
+                        <h4>Airlines</h4>
+                        <div class="filter-options" id="airlines-filter-container">
+                            <!-- Dynamic checkboxes -->
+                        </div>
+                    </div>
+
+                    <!-- Price Filter -->
+                    <div class="filter-section">
+                        <div class="price-header">
+                            <h4>Max Price</h4>
+                            <span class="price-value" id="price-slider-val">$1500</span>
+                        </div>
+                        <input type="range" id="price-slider" min="100" max="2500" step="50" value="2500">
+                    </div>
+
+                    <!-- Departure Time Filter -->
+                    <div class="filter-section">
+                        <h4>Departure Time</h4>
+                        <div class="time-slots">
+                            <button class="btn-time-slot" data-time="morning">
+                                <span>Morning</span>
+                                <span class="slot-desc">06:00 - 12:00</span>
+                            </button>
+                            <button class="btn-time-slot" data-time="afternoon">
+                                <span>Afternoon</span>
+                                <span class="slot-desc">12:00 - 18:00</span>
+                            </button>
+                            <button class="btn-time-slot" data-time="evening">
+                                <span>Evening</span>
+                                <span class="slot-desc">18:00 - 24:00</span>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Results Main Listing -->
+                <div class="results-main">
+                    <div class="sorting-row">
+                        <span id="results-count">Available Flights (0)</span>
+                        <div class="sorting-selector">
+                            <label for="select-sort">Sort by:</label>
+                            <select id="select-sort">
+                                <option value="price-low">Price (Lowest)</option>
+                                <option value="duration-low">Duration (Shortest)</option>
+                                <option value="time-early">Departure (Earliest)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flights-list" id="flights-list-container">
+                        <!-- Dynamic flight cards -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: BOOKING DETAILS & SEAT MAP VIEW -->
+        <section id="view-booking" class="app-view">
+            <div class="view-header">
+                <button class="btn-back" id="btn-booking-back">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <span>Back to Flights</span>
+                </button>
+                <h2>Passenger & Seat Selection</h2>
+            </div>
+
+            <div class="booking-layout">
+                <!-- Left: Passenger Forms and Flight Summary -->
+                <div class="booking-left">
+                    <!-- Mini Flight Summary -->
+                    <div class="mini-summary card-glass">
+                        <h3>Selected Flight Details</h3>
+                        <div class="summary-flight-card" id="selected-flight-mini">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Passenger Details Form -->
+                    <div class="passenger-details-card card-glass">
+                        <h3>Passenger Information</h3>
+                        <form id="passenger-form" class="passenger-form">
+                            <!-- Dynamically generated sections per passenger -->
+                            <div id="passenger-inputs-container">
+                                <!-- JS inserts form sections here -->
+                            </div>
+                            
+                            <div class="billing-section">
+                                <h3>Contact Details</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="contact-email">Email Address</label>
+                                        <input type="email" id="contact-email" placeholder="email@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-phone">Phone Number</label>
+                                        <input type="tel" id="contact-phone" placeholder="+1 (555) 000-0000" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: Seat Selector -->
+                <div class="booking-right">
+                    <div class="seat-picker-card card-glass">
+                        <div class="seat-picker-header">
+                            <h3>Select Your Seats</h3>
+                            <p class="subtitle" id="seat-passenger-select-help">Passenger 1: Select a seat</p>
+                        </div>
+
+                        <!-- Seat Legend -->
+                        <div class="seat-legend">
+                            <div class="legend-item"><span class="seat-box available"></span><span>Available</span></div>
+                            <div class="legend-item"><span class="seat-box selected"></span><span>Selected</span></div>
+                            <div class="legend-item"><span class="seat-box occupied"></span><span>Occupied</span></div>
+                            <div class="legend-item"><span class="seat-box premium"></span><span>Premium (+$50)</span></div>
+                        </div>
+
+                        <!-- Cabin View -->
+                        <div class="cabin-scroll-container">
+                            <div class="cabin-body">
+                                <div class="cockpit">
+                                    <div class="cockpit-window"></div>
+                                </div>
+                                <div class="exit-row-label">FRONT EXIT ROW</div>
+                                <div class="seat-grid" id="seat-grid-container">
+                                    <!-- Populated dynamically -->
+                                </div>
+                                <div class="exit-row-label">REAR EXIT ROW</div>
+                            </div>
+                        </div>
+
+                        <!-- Seat Selection Summary & Pricing -->
+                        <div class="seat-selection-summary">
+                            <div class="selected-seats-info">
+                                <span>Selected Seats:</span>
+                                <strong id="selected-seats-badge">None</strong>
+                            </div>
+                            <hr class="summary-line">
+                            <div class="price-breakdown">
+                                <div class="price-row">
+                                    <span>Base Fare</span>
+                                    <span id="summary-base-price">$0.00</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Seat Upgrade Fees</span>
+                                    <span id="summary-seat-upgrades">$0.00</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Taxes & Fees</span>
+                                    <span id="summary-taxes">$0.00</span>
+                                </div>
+                                <hr class="price-divider">
+                                <div class="price-row total">
+                                    <span>Total Price</span>
+                                    <span id="summary-total-price">$0.00</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-primary btn-confirm-booking" id="btn-confirm-booking">
+                                <span>Complete Booking</span>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: MY BOOKINGS VIEW -->
+        <section id="view-my-bookings" class="app-view">
+            <div class="view-header">
+                <h2>My Bookings</h2>
+                <p class="subtitle">Access and manage all your flight tickets & itineraries.</p>
+            </div>
+
+            <div class="bookings-dashboard">
+                <div class="dashboard-tabs">
+                    <button class="dash-tab active" data-tab="active">Upcoming Trips</button>
+                    <button class="dash-tab" data-tab="past">Past Trips</button>
+                </div>
+
+                <div class="bookings-list" id="bookings-list-container">
+                    <!-- Dynamic bookings list or empty state -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 5: BOARDING PASS / CONFIRMATION VIEW -->
+        <section id="view-boarding-pass" class="app-view">
+            <div class="success-alert-container">
+                <div class="success-checkmark">
+                    <svg viewBox="0 0 52 52">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>We've sent the details and receipt to your email address.</p>
+            </div>
+
+            <!-- Boarding Pass Container -->
+            <div class="boarding-pass-wrap" id="boarding-pass-wrap-container">
+                <!-- Dynamically generated boarding passes -->
+            </div>
+
+            <div class="boarding-pass-actions">
+                <button class="btn-secondary" id="btn-print-tickets">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    <span>Print Boarding Passes</span>
+                </button>
+                <button class="btn-primary" id="btn-view-all-bookings">
+                    <span>Go to My Bookings</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Dialogs (like Details/Confirm cancellation) -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal card-glass" id="modal-cancel-booking">
+            <h3>Cancel Flight Booking</h3>
+            <p>Are you sure you want to cancel this flight? This action is permanent and your seat selection will be released.</p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" id="btn-cancel-modal-close">Keep Booking</button>
+                <button class="btn-danger" id="btn-cancel-modal-confirm">Cancel Flight</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="./assets/app.js"></script>
+</body>
+</html>
